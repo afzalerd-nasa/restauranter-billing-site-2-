@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() < 100;
+    }
+
+    // Rules for users
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Rules for customers
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+
+    // Rules for tables
+    match /tables/{tableId} {
+      allow read, write: if true;
+    }
+
+    // Rules for categories
+    match /categories/{categoryId} {
+      allow read, write: if true;
+    }
+
+    // Rules for menu items
+    match /menu/{menuId} {
+      allow read, write: if true;
+    }
+
+    // Rules for orders
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Rules for inventory
+    match /inventory/{itemId} {
+      allow read, write: if true;
+    }
+
+    // Rules for employees
+    match /employees/{employeeId} {
+      allow read, write: if true;
+    }
+
+    // Rules for activity logs
+    match /activity_logs/{logId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+  }
+}

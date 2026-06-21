@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User accounts with system roles and metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["Super Admin", "Owner", "Manager", "Cashier", "Waiter", "Kitchen Staff"] },
+        "status": { "type": "string", "enum": ["Active", "Inactive"] },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "role", "status"]
+    },
+    "customer": {
+      "title": "Customer",
+      "description": "Customer profiles including loyalty points and information.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "loyalty_points": { "type": "integer" }
+      },
+      "required": ["id", "name", "phone"]
+    },
+    "table": {
+      "title": "Dining Table",
+      "description": "Physical tables in the restaurant layout.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "table_number": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Available", "Occupied", "Reserved", "Cleaning"] },
+        "x": { "type": "integer", "description": "Layout X coordinate" },
+        "y": { "type": "integer", "description": "Layout Y coordinate" }
+      },
+      "required": ["id", "table_number", "capacity", "status"]
+    },
+    "category": {
+      "title": "Menu Category",
+      "description": "Categories like Starters, Main Course, beverages, etc.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category_name": { "type": "string" }
+      },
+      "required": ["id", "category_name"]
+    },
+    "menuItem": {
+      "title": "Menu Item",
+      "description": "Individual items on the restaurant menu.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category_id": { "type": "string" },
+        "item_name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "is_available": { "type": "boolean" },
+        "variants": { "type": "array" },
+        "addons": { "type": "array" }
+      },
+      "required": ["id", "category_id", "item_name", "price"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Sales orders including items, tax and service charges.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "customer_id": { "type": "string" },
+        "customer_name": { "type": "string" },
+        "table_id": { "type": "string" },
+        "table_number": { "type": "string" },
+        "order_type": { "type": "string", "enum": ["Dine-In", "Takeaway", "Delivery"] },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount_amount": { "type": "number" },
+        "tax_amount": { "type": "number" },
+        "service_charge": { "type": "number" },
+        "total_amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["New", "Preparing", "Ready", "Served", "Completed", "Cancelled"] },
+        "payment_method": { "type": "string", "enum": ["Cash", "Card", "UPI", "Wallet", "Bank Transfer"] },
+        "payment_status": { "type": "string", "enum": ["Pending", "Paid", "Refunded"] },
+        "waiter_name": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "order_type", "items", "total_amount", "status", "payment_status"]
+    },
+    "inventoryItem": {
+      "title": "Inventory Item",
+      "description": "Raw ingredients and stock items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "item_name": { "type": "string" },
+        "stock_quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "supplier": { "type": "string" },
+        "min_stock_alert": { "type": "number" }
+      },
+      "required": ["id", "item_name", "stock_quantity", "unit"]
+    },
+    "employee": {
+      "title": "Employee",
+      "description": "Staff files, salary and attendance records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "salary": { "type": "number" },
+        "email": { "type": "string" },
+        "attendance": { "type": "object", "description": "Map of dates to attendance status" }
+      },
+      "required": ["id", "name", "role", "salary"]
+    },
+    "activityLog": {
+      "title": "Activity Log",
+      "description": "A record of actions taken in the POS system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "user_role": { "type": "string" },
+        "action": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "user_name", "action", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users": {
+      "schema": { "$ref": "#/entities/user" },
+      "description": "Platform users & admin profiles."
+    },
+    "/customers": {
+      "schema": { "$ref": "#/entities/customer" },
+      "description": "Loyalty customer entries."
+    },
+    "/tables": {
+      "schema": { "$ref": "#/entities/table" },
+      "description": "Visual layout tables."
+    },
+    "/categories": {
+      "schema": { "$ref": "#/entities/category" },
+      "description": "Menu categories."
+    },
+    "/menu": {
+      "schema": { "$ref": "#/entities/menuItem" },
+      "description": "Available dishes, combos, variants."
+    },
+    "/orders": {
+      "schema": { "$ref": "#/entities/order" },
+      "description": "Active and past POS orders."
+    },
+    "/inventory": {
+      "schema": { "$ref": "#/entities/inventoryItem" },
+      "description": "Ingredients & supplier stock ledger."
+    },
+    "/employees": {
+      "schema": { "$ref": "#/entities/employee" },
+      "description": "Staff rosters and payroll history."
+    },
+    "/activity_logs": {
+      "schema": { "$ref": "#/entities/activityLog" },
+      "description": "Audit trails for operations."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Hiba Cloud Technology",
+  "description": "A modern cloud-based Restaurant Billing & POS Management System providing control over billing, orders, tables, inventory, customers, employees, and real-time sales reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
